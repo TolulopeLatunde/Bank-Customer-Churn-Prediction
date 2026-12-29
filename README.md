@@ -1,47 +1,21 @@
-# Bank-Customer-Churn-Prediction
+# Bank customer churn prediction
 
-Objective: The goal of this project was to predict which customers are likely to leave (churn) a banking service using machine learning techniques, enabling the bank to take proactive steps to retain at-risk customers and reduce revenue loss.
+## Decision context
+Prioritise customers for retention outreach while balancing missed churn and unnecessary contact. This is a portfolio study, not a deployed decision system.
 
-Dataset:
-A publicly available dataset from Kaggle was used, which includes customer demographics, account details, and churn status.
+## Reproducible benchmark
+```sh
+python -m pip install -r requirements.txt
+python evaluate.py
+python -m pytest -q
+```
+The default dataset is synthetic. Use `python evaluate.py --csv /path/to/data.csv --output real-metrics.json` only with a validated, appropriately licensed dataset containing binary target `churn`. Review feature availability and remove any identifiers or post-outcome variables before use.
 
-Tools & Techniques:
-Python: For data preprocessing, exploratory data analysis (EDA), and model building.
-Pandas, Seaborn, Matplotlib: Used for data manipulation and visualizations.
-Scikit-Learn: For machine learning model development.
+## Methodology
+Stratified 60/20/20 training, validation and test split; training-only preprocessing; class-weighted logistic regression; validation-only threshold selection; held-out precision, recall, average precision, ROC AUC and confusion matrix. Average precision should be interpreted relative to prevalence. Scores are not calibrated probabilities.
 
-Steps Involved:
-Exploratory Data Analysis (EDA):
+## Business scenario
+The default illustrative cost ratio is five units per false negative and one per false positive. Change with `--fn-cost` and `--fp-cost`. Compare scenario cost with an all-negative policy. These are assumptions, not realised financial savings. Operational capacity, intervention effectiveness and real costs must be validated separately.
 
-Investigated customer churn distribution across various features such as tenure, balance, country, gender, and age.
-Key insights: Customers with shorter tenure, zero balance, and from specific countries like France were more prone to churn. There was no significant impact of credit score or salary on churn.
-Feature Engineering:
-
-One-hot encoding was applied to categorical features like country and gender.
-Key features used in the model: balance, tenure, products_number, and encoded categorical variables.
-Model Development:
-
-Logistic Regression was initially chosen as a baseline model for binary classification.
-Random Forest was also implemented to improve performance through an ensemble approach.
-
-Model Evaluation:
-
-The Logistic Regression model achieved an accuracy of 81%, with a precision of 0.55 for predicting churners, but a recall of only 0.20, indicating that the model struggled to capture all churners.
-Despite good accuracy, improving recall was critical to better identify customers at risk of churn.
-
-Business Impact:
-The model helped the bank identify high-risk customers for proactive retention strategies, which could reduce potential revenue loss.
-
-Revenue Forecast: Based on the model’s predictions, the bank forecasted potential churn and took action to prevent losses from customers at risk.
-Retention Campaigns: By targeting customers predicted to churn, the bank could save annually if it retained 30% of the at-risk customers.
-
-Outcomes:
-Prediction: The model predicted that 144 customers were at high risk of churning, with an opportunity to retain 30% of them through targeted retention efforts.
-Optimization: Recommendations included refining the model’s recall by tuning the decision threshold or using advanced models like Random Forest and XGBoost to improve predictive performance.
-
-Key Takeaways:
-This project showcases my ability to:
-
-Apply machine learning techniques for predicting customer churn and delivering actionable insights to improve business retention strategies.
-Conduct thorough data analysis to understand patterns, correlations, and drivers of churn.
-Build, evaluate, and optimize predictive models to inform business decisions, ultimately driving revenue growth and customer retention.
+## Original work and limitations
+The original notebook is retained as exploratory work. It explores customer characteristics and logistic regression; one experiment evaluates on training data. The existing CSV is preserved, but its provenance and licensing require verification before redistribution or use. The new benchmark does not validate historical results. Synthetic results are not evidence of real-world performance. Real deployment requires temporal/group validation, fairness review, monitoring and appropriate governance.
